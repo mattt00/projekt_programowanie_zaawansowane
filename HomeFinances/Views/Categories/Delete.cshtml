@@ -1,0 +1,35 @@
+﻿@model HomeFinances.Models.Category
+
+@{
+    ViewData["Title"] = "Delete category";
+}
+
+<h1 class="title">Delete</h1>
+
+<div class="message is-danger">
+    <div class="message-header">
+        <p>Are you sure you want to delete this?</p>
+    </div>
+    <div class="message-body">
+        <div class="columns is-multiline">
+            <dt class="column is-2">
+                @Html.DisplayNameFor(model => model.Name)
+            </dt>
+            <dd class="column is-10">
+                @Html.DisplayFor(model => model.Name)
+            </dd>
+            <dt class="column is-2">
+                @Html.DisplayNameFor(model => model.Color)
+            </dt>
+            <dd class="column is-10">
+                @Html.DisplayFor(model => model.Color)
+            </dd>
+            And all related entries?
+        </div>
+        <form asp-action="Delete" class="has-text-centered">
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="Delete" class="button is-danger" />
+            <a asp-action="Index" class="button is-link">Back to all categories</a>
+        </form>
+    </div>
+</div>

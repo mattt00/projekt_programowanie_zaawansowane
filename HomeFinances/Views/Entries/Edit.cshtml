@@ -1,0 +1,38 @@
+﻿@model HomeFinances.Models.Entry
+
+@{
+    ViewData["Title"] = "Edit entry";
+}
+
+<h1 class="title">Edit entry</h1>
+
+<form asp-action="Edit" class="form">
+    <div asp-validation-summary="All" class="message is-danger"></div>
+    <div class="control">
+        <label asp-for="Name" class="label"></label>
+        <input asp-for="Name" class="input" />
+        <span asp-validation-for="Name" class="message is-danger"></span>
+    </div>
+    <div class="control">
+        <label asp-for="Amount" class="label"></label>
+        <input asp-for="Amount" class="input" />
+        <span asp-validation-for="Amount" class="message is-danger"></span>
+    </div>
+    <div class="control">
+        <label asp-for="Date" class="label"></label>
+        <input asp-for="Date" class="input" type="date" />
+        <span asp-validation-for="Date" class="message is-danger"></span>
+    </div>
+    <div class="control">
+        <label asp-for="CategoryId" class="label"></label>
+        <select asp-for="CategoryId" class="input" asp-items="ViewBag.CategoryId"></select>
+    </div>
+    <div class="control has-text-centered m-5">
+        <input type="submit" value="Save" class="button is-success" />
+        <a asp-action="Index" class="button is-link">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<HomeFinances.DTOs.CategoryDTO>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h1 class="title">Categories</h1>
+
+<p class="has-text-right">
+    <a asp-action="Create" class="button is-link">Create New</a>
+</p>
+<table class="table mx-auto">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Balance)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td style="color: @item.Color">
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Balance) zł
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="button is-primary">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="button is-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="button is-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
